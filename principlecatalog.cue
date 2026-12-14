@@ -32,16 +32,16 @@ import "list"
 // Principle represents a foundational value or tenet that guides governance, design, and operational decisions
 #Principle: {
 	// id allows this entry to be referenced by other elements
-	id: string
+	id: #NonBlank
 
 	// title describes the principle at a glance
-	title: string
+	title: #NonBlank
 
 	// description explains the principle and its expected outcomes
-	description: string
+	description: #NonBlank
 
 	// group references by id a catalog group that this principle belongs to
-	group: string @go(Group)
+	group: #NonBlank @go(Group)
 
 	// rationale provides the context for this principle
 	rationale?: string

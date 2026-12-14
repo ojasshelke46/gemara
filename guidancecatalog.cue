@@ -58,10 +58,10 @@ import "list"
 // Exemption describes a single scenario where the catalog is not applicable
 #Exemption: {
 	// description identifies who or what is exempt from the full guidance
-	description: string
+	description: #NonBlank
 
 	// reason explains why the exemption is granted
-	reason: string
+	reason: #NonBlank
 
 	// redirect points to alternative guidelines or controls that should be followed instead
 	redirect?: #MultiEntryMapping @go(Redirect,optional=nillable)
@@ -70,16 +70,16 @@ import "list"
 // Guideline provides explanatory context and recommendations for designing optimal outcomes 
 #Guideline: {
 	// id allows this entry to be referenced by other elements
-	id: string
+	id: #NonBlank
 
 	// title describes the contents of this guideline
-	title: string
+	title: #NonBlank
 
 	// objective is a unified statement of intent, which may encompass multiple situationally applicable statements
-	objective: string
+	objective: #NonBlank
 
 	// group provides an id to the group that this guideline belongs to
-	group: string @go(Group)
+	group: #NonBlank @go(Group)
 
 	// recommendations is a list of non-binding suggestions to aid in evaluation or enforcement of the guideline
 	recommendations?: [string, ...string]
@@ -121,7 +121,7 @@ import "list"
 // They do not increase strictness and all statements within a guideline apply together
 #Statement: {
 	// id allows this entry to be referenced by other elements
-	id: string
+	id: #NonBlank
 
 	// title describes the contents of this statement
 	title?: string
@@ -136,7 +136,7 @@ import "list"
 // Rationale provides a structured way to communicate a guideline author's intent
 #Rationale: {
 	// importance is an explanation of why this guideline matters
-	importance: string
+	importance: #NonBlank
 
 	// goals is a list of outcomes this guideline seeks to achieve
 	goals: [string, ...string]

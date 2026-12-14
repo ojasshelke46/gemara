@@ -9,7 +9,7 @@ package gemara
 // Lexicon is a controlled vocabulary or glossary artifact referenced by Metadata.lexicon
 #Lexicon: {
 	// title describes the purpose of this lexicon at a glance
-	title: string
+	title: #NonBlank
 
 	// metadata provides detailed data about this document
 	metadata: #Metadata @go(Metadata)
@@ -25,13 +25,13 @@ package gemara
 // LexiconTerm is a single definition within a lexicon
 #LexiconTerm: {
 	// id allows this entry to be referenced for anchors and tooling
-	id: string
+	id: #NonBlank
 
 	// title is the canonical name of the defined concept
-	title: string
+	title: #NonBlank
 
 	// definition explains the meaning of the term
-	definition: string
+	definition: #NonBlank
 
 	// synonyms lists alternative labels that should resolve to this term for linking
 	synonyms?: [string, ...string] @go(Synonyms)
@@ -43,7 +43,7 @@ package gemara
 // LexiconReference cites a source supporting a lexicon definition
 #LexiconReference: {
 	// citation identifies the source material in prose
-	citation: string
+	citation: #NonBlank
 
 	// url points to supporting material when available. Any URI scheme is
 	// accepted, as for every other URL field in the schema.

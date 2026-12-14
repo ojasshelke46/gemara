@@ -104,16 +104,16 @@ import "list"
 // A Risk represents the potential for negative impact resulting from one or more threats.
 #Risk: {
 	// id allows this risk to be referenced by other elements
-	id: string
+	id: #NonBlank
 
 	// title describes the risk
-	title: string
+	title: #NonBlank
 
 	// description explains the risk scenario
-	description: string
+	description: #NonBlank
 
 	// group references by id a catalog group that this risk belongs to
-	group: string @go(Group)
+	group: #NonBlank @go(Group)
 
 	// severity describes the assessed level of this risk
 	severity: #Severity @go(Severity)

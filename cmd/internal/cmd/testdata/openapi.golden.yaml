@@ -8,7 +8,7 @@ components:
         executor:
           $ref: "#/components/schemas/Actor"
         id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         mode:
           $ref: "#/components/schemas/ModeType"
         required:
@@ -29,8 +29,9 @@ components:
         residual risk after partial mitigation.
       properties:
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id uniquely identifies this accepted risk entry
-          type: string
         justification:
           description: justification explains why the risk is accepted
           type: string
@@ -308,16 +309,16 @@ components:
         evidence-requirements:
           type: string
         frequency:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         parameters:
           items:
             $ref: "#/components/schemas/Parameter"
           minItems: 1
           type: array
         requirement-id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
       required:
       - id
       - requirement-id
@@ -407,8 +408,9 @@ components:
           - $ref: "#/components/schemas/Stakeholders"
           description: stakeholders defines the parties, roles, and assignments for this audit
         summary:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: summary provides the high-level conclusion
-          type: string
       type: object
       x-rules:
       - result ids must be unique, and each result's criteria-reference must name one of the declared criteria
@@ -422,8 +424,9 @@ components:
           - $ref: "#/components/schemas/MultiEntryMapping"
           description: criteria-reference maps this result to specific criteria entries
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description explains the result in detail
-          type: string
         evidence:
           description: evidence records the data sources that support this result
           items:
@@ -433,8 +436,9 @@ components:
           minItems: 1
           type: array
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id uniquely identifies this result
-          type: string
         recommendations:
           description: recommendations records corrective actions for this result
           items:
@@ -442,8 +446,9 @@ components:
           minItems: 1
           type: array
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes this result at a glance
-          type: string
         type:
           allOf:
           - $ref: "#/components/schemas/ResultType"
@@ -564,7 +569,7 @@ components:
           minItems: 1
           type: array
         reference-id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
       required:
       - reference-id
       type: object
@@ -590,14 +595,17 @@ components:
       description: Constraint defines a prescriptive requirement that applies to a specific guidance or control.
       properties:
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: Unique ID for this constraint to enable Layer 5/6 tracking
-          type: string
         target-id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: Links to the specific Guidance or Control being constrained
-          type: string
         text:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: The prescriptive requirement/constraint text
-          type: string
       required:
       - id
       - target-id
@@ -1114,11 +1122,13 @@ components:
       description: Exemption describes a single scenario where the catalog is not applicable
       properties:
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description identifies who or what is exempt from the full guidance
-          type: string
         reason:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: reason explains why the exemption is granted
-          type: string
         redirect:
           allOf:
           - $ref: "#/components/schemas/MultiEntryMapping"
@@ -1202,7 +1212,7 @@ components:
           minItems: 1
           type: array
         reference-id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
       required:
       - reference-id
       type: object
@@ -1230,14 +1240,17 @@ components:
           - $ref: "#/components/schemas/EntryMapping"
           description: extends is an id for a guideline which this guideline adds to, in this document or elsewhere
         group:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: group provides an id to the group that this guideline belongs to
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this entry to be referenced by other elements
-          type: string
         objective:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: objective is a unified statement of intent, which may encompass multiple situationally applicable statements
-          type: string
         principles:
           description: principles documents the relationship between this guideline and one or more principles
           items:
@@ -1276,8 +1289,9 @@ components:
           minItems: 1
           type: array
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the contents of this guideline
-          type: string
         vectors:
           description: vector-mappings documents the relationship between this guideline and one or more vectors
           items:
@@ -1299,7 +1313,7 @@ components:
         end:
           $ref: "#/components/schemas/Datetime"
         notes:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         start:
           $ref: "#/components/schemas/Datetime"
       required:
@@ -1382,8 +1396,9 @@ components:
           minItems: 1
           type: array
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the purpose of this lexicon at a glance
-          type: string
       required:
       - title
       - metadata
@@ -1396,8 +1411,9 @@ components:
       description: LexiconReference cites a source supporting a lexicon definition
       properties:
         citation:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: citation identifies the source material in prose
-          type: string
         url:
           allOf:
           - $ref: "#/components/schemas/URL"
@@ -1412,11 +1428,13 @@ components:
       description: LexiconTerm is a single definition within a lexicon
       properties:
         definition:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: definition explains the meaning of the term
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this entry to be referenced for anchors and tooling
-          type: string
         references:
           description: references cites external authorities supporting the definition
           items:
@@ -1430,8 +1448,9 @@ components:
           minItems: 1
           type: array
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title is the canonical name of the defined concept
-          type: string
       required:
       - id
       - title
@@ -1478,8 +1497,9 @@ components:
         A mapping MUST include targets unless its relationship is no-match.
       properties:
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this mapping to be referenced by other elements
-          type: string
         relationship:
           allOf:
           - $ref: "#/components/schemas/RelationshipType"
@@ -1488,8 +1508,9 @@ components:
           description: remarks is general prose regarding this mapping
           type: string
         source:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: source identifies the entry being mapped from by its entry-id
-          type: string
         targets:
           description: targets identifies the entries being mapped to; absent when relationship is no-match
           items:
@@ -1542,8 +1563,9 @@ components:
           - $ref: "#/components/schemas/TypedMapping"
           description: target-reference identifies the artifact being mapped to; must match a mapping-reference id
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the purpose of this mapping document at a glance
-          type: string
       required:
       - title
       - metadata
@@ -1596,8 +1618,9 @@ components:
         confidence-level:
           $ref: "#/components/schemas/ConfidenceLevel"
         entry-id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: entry-id identifies the specific entry in the target artifact
-          type: string
         rationale:
           description: rationale explains why this relationship exists for this target
           type: string
@@ -1682,8 +1705,9 @@ components:
       description: MitigatedRisk represents a risk addressed by the policy
       properties:
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id uniquely identifies this mitigated risk entry so it can be referenced by accepted risks
-          type: string
         risk:
           allOf:
           - $ref: "#/components/schemas/EntryMapping"
@@ -1714,6 +1738,11 @@ components:
           type: array
       type: object
       x-status: stable
+    NonBlank:
+      description: "NonBlank is a string that contains at least one character that is not\nwhitespace. Required fields that name, identify or describe something use it,\nso an empty or whitespace-only value fails validation instead of passing as\ncontent.\n\nThe character class lists the characters JavaScript's \\s matches. CUE's \\S\ncomes from RE2 and treats a no-break space as visible, so spelling the set out\nkeeps CUE and OpenAPI validators in agreement. The Go projection stays string,\nas for #URL: a named Go type would add a conversion at every use site without\nenforcing the pattern."
+      pattern: "[^\\t\\n\\v\\f\\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]"
+      type: string
+      x-status: experimental
     Parameter:
       description: Parameter defines a configurable parameter for assessment or enforcement activities.
       properties:
@@ -1723,11 +1752,11 @@ components:
           minItems: 1
           type: array
         description:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         id:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
         label:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
       required:
       - id
       - label
@@ -1773,7 +1802,7 @@ components:
               type: array
           type: object
         title:
-          type: string
+          $ref: "#/components/schemas/NonBlank"
       required:
       - title
       - metadata
@@ -1790,20 +1819,24 @@ components:
       description: Principle represents a foundational value or tenet that guides governance, design, and operational decisions
       properties:
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description explains the principle and its expected outcomes
-          type: string
         group:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: group references by id a catalog group that this principle belongs to
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this entry to be referenced by other elements
-          type: string
         rationale:
           description: rationale provides the context for this principle
           type: string
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the principle at a glance
-          type: string
       required:
       - id
       - title
@@ -1880,8 +1913,9 @@ components:
           minItems: 1
           type: array
         importance:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: importance is an explanation of why this guideline matters
-          type: string
       required:
       - importance
       - goals
@@ -1898,8 +1932,9 @@ components:
           description: required indicates whether this recommendation is a mandatory corrective action
           type: boolean
         text:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: text describes the recommended corrective action
-          type: string
       required:
       - text
       type: object
@@ -1980,14 +2015,17 @@ components:
           - $ref: "#/components/schemas/EntryMapping"
           description: defined-by cites the schedule or record that defines the event
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description explains when the event occurs and who determines it
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id is referenced by a retention obligation's anchor field; it must not be collected-at
-          type: string
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title names the anchoring event at a glance
-          type: string
       required:
       - id
       - title
@@ -2038,8 +2076,9 @@ components:
             collected-at means the evidence is disposed of when it is collected. An obligation
             measured from collected-at always states a duration.
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows evidence citations to reference this obligation
-          type: string
         implements:
           allOf:
           - $ref: "#/components/schemas/EntryMapping"
@@ -2077,14 +2116,17 @@ components:
       description: A Risk represents the potential for negative impact resulting from one or more threats.
       properties:
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description explains the risk scenario
-          type: string
         group:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: group references by id a catalog group that this risk belongs to
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this risk to be referenced by other elements
-          type: string
         impact:
           description: impact describes the business or operational impact
           type: string
@@ -2109,8 +2151,9 @@ components:
           minItems: 1
           type: array
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the risk
-          type: string
       required:
       - id
       - title
@@ -2295,8 +2338,9 @@ components:
         They do not increase strictness and all statements within a guideline apply together
       properties:
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this entry to be referenced by other elements
-          type: string
         recommendations:
           description: recommendations is a list of non-binding suggestions to aid in evaluation or enforcement of the statement
           items:
@@ -2412,17 +2456,21 @@ components:
           minItems: 1
           type: array
         description:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: description explains how the attack vector works
-          type: string
         group:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: group references by id a catalog group that this vector belongs to
-          type: string
         id:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: id allows this vector to be referenced by other elements
-          type: string
         title:
+          allOf:
+          - $ref: "#/components/schemas/NonBlank"
           description: title describes the vector
-          type: string
       required:
       - id
       - title

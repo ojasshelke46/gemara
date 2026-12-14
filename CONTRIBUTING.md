@@ -55,6 +55,16 @@ A duplicate then fails with `_uniqueControlIds."CTL01": conflicting values "cont
 - To reserve a value, pre-seed the struct with a string that names it, e.g. `{(#CollectedAtAnchor): #CollectedAtAnchor, for i, a in RA {...}}`.
 - Avoid checks that compare every entry with every other (`list.UniqueItems()` per id, `error()` with a custom message). They slow down quadratically: a catalog with a few thousand entries takes many seconds to validate.
 
+### Requiring content in a string field
+
+A required `string` field accepts `""` and `"   "`. When the value names, identifies or describes something, type it as `#NonBlank` from `text.cue`:
+
+```cue
+title: #NonBlank
+```
+
+A value made only of whitespace then fails with `title: invalid value "   " (out of bound =~...)`. A missing field reports `incomplete value =~...` instead of `incomplete value string`. Leave a field as `string` when an empty value carries meaning. The Go type stays `string`.
+
 ### Adding a new artifact type
 
 Adding a new artifact type requires schema changes, test data, and documentation updates. Follow the checklist below.

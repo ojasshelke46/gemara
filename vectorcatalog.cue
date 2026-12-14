@@ -42,16 +42,16 @@ import "list"
 // A Vector represents a method, pathway, or technique through which a threat may be realized or an attack may be carried out.
 #Vector: {
 	// id allows this vector to be referenced by other elements
-	id: string
+	id: #NonBlank
 
 	// title describes the vector
-	title: string
+	title: #NonBlank
 
 	// description explains how the attack vector works
-	description: string
+	description: #NonBlank
 
 	// group references by id a catalog group that this vector belongs to
-	group: string @go(Group)
+	group: #NonBlank @go(Group)
 
 	// applicability specifies the contexts in which this vector can manifest
 	applicability?: [string, ...string] @go(Applicability)

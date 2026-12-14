@@ -20,7 +20,7 @@ import "list"
 	stakeholders?: #Stakeholders @go(Stakeholders,optional=nillable)
 
 	// summary provides the high-level conclusion
-	summary: string
+	summary: #NonBlank
 
 	// criteria defines the acceptable state for the audited resource
 	criteria: [#ArtifactMapping, ...#ArtifactMapping]
@@ -130,16 +130,16 @@ import "list"
 // AuditResult records a single result with supporting evidence and recommendations.
 #AuditResult: {
 	// id uniquely identifies this result
-	id: string
+	id: #NonBlank
 
 	// title describes this result at a glance
-	title: string
+	title: #NonBlank
 
 	// type classifies the nature of this result
 	type: #ResultType
 
 	// description explains the result in detail
-	description: string
+	description: #NonBlank
 
 	// criteria-reference maps this result to specific criteria entries
 	"criteria-reference": #MultiEntryMapping @go(CriteriaReference)
@@ -158,7 +158,7 @@ import "list"
 	id?: string
 
 	// text describes the recommended corrective action
-	text: string
+	text: #NonBlank
 
 	// required indicates whether this recommendation is a mandatory corrective action
 	required: *false | bool @gemara(default=false)

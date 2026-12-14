@@ -10,7 +10,7 @@ import "list"
 
 // Policy represents a policy document with metadata, contacts, scope, imports, implementation plan, risks, and adherence requirements.
 #Policy: {
-	title:    string
+	title:    #NonBlank
 	metadata: #Metadata
 	metadata: type: "Policy"
 	contacts:     #RACI
@@ -86,7 +86,7 @@ import "list"
 #ImplementationDetails: {
 	start: #Datetime
 	end?:  #Datetime
-	notes: string
+	notes: #NonBlank
 }
 
 // Risks defines mitigated and accepted risks addressed by this policy.
@@ -117,7 +117,7 @@ import "list"
 // MitigatedRisk represents a risk addressed by the policy
 #MitigatedRisk: {
 	// id uniquely identifies this mitigated risk entry so it can be referenced by accepted risks
-	id: string
+	id: #NonBlank
 
 	// risk references the risk being mitigated
 	risk: #EntryMapping
@@ -128,7 +128,7 @@ import "list"
 // residual risk after partial mitigation.
 #AcceptedRisk: {
 	// id uniquely identifies this accepted risk entry
-	id: string
+	id: #NonBlank
 
 	// target-id optionally links this acceptance to a mitigated risk entry; when set it must match the id of an entry in risks.mitigated
 	"target-id"?: string
@@ -185,9 +185,9 @@ import "list"
 
 // AssessmentPlan defines how a specific assessment requirement is evaluated.
 #AssessmentPlan: {
-	id:               string
-	"requirement-id": string @go(RequirementId)
-	frequency:        string
+	id:               #NonBlank
+	"requirement-id": #NonBlank @go(RequirementId)
+	frequency:        #NonBlank
 	"evaluation-methods": [#AcceptedMethod & {type: #EvaluationMethodType}, ...#AcceptedMethod & {type: #EvaluationMethodType}] @go(EvaluationMethods)
 	"evidence-requirements"?: string @go(EvidenceRequirements)
 	parameters?: [#Parameter, ...#Parameter]
@@ -195,7 +195,7 @@ import "list"
 
 // AcceptedMethod defines a method for evaluation or enforcement.
 #AcceptedMethod: {
-	id:           string
+	id:           #NonBlank
 	type:         #MethodType
 	mode:         #ModeType
 	required:     *false | bool @gemara(default=false)
@@ -210,15 +210,15 @@ import "list"
 
 // Parameter defines a configurable parameter for assessment or enforcement activities.
 #Parameter: {
-	id:          string
-	label:       string
-	description: string
+	id:          #NonBlank
+	label:       #NonBlank
+	description: #NonBlank
 	"accepted-values"?: [string, ...string] @go(AcceptedValues)
 }
 
 // GuidanceImport defines how to import guidance documents with optional exclusions and constraints.
 #GuidanceImport: {
-	"reference-id": string @go(ReferenceId)
+	"reference-id": #NonBlank @go(ReferenceId)
 	exclusions?: [string, ...string]
 	// Constraints allow policy authors to define ad hoc minimum requirements (e.g., "review at least annually").
 	constraints?: [#Constraint, ...#Constraint]
@@ -226,7 +226,7 @@ import "list"
 
 // CatalogImport defines how to import control catalogs with optional exclusions and constraints.
 #CatalogImport: {
-	"reference-id": string @go(ReferenceId)
+	"reference-id": #NonBlank @go(ReferenceId)
 	// exclusions lists the control and assessment requirement IDs from the imported catalog that this policy leaves out
 	exclusions?: [string, ...string]
 	constraints?: [#Constraint, ...#Constraint]
@@ -239,11 +239,11 @@ import "list"
 // Constraint defines a prescriptive requirement that applies to a specific guidance or control.
 #Constraint: {
 	// Unique ID for this constraint to enable Layer 5/6 tracking
-	id: string
+	id: #NonBlank
 	// Links to the specific Guidance or Control being constrained
-	"target-id": string @go(TargetId)
+	"target-id": #NonBlank @go(TargetId)
 	// The prescriptive requirement/constraint text
-	text: string
+	text: #NonBlank
 }
 
 // RetentionDuration is a records-retention period: an ISO 8601 duration limited to date
@@ -261,13 +261,13 @@ import "list"
 // because records schedules anchor to events Gemara cannot enumerate.
 #RetentionAnchor: {
 	// id is referenced by a retention obligation's anchor field; it must not be collected-at
-	id: string
+	id: #NonBlank
 
 	// title names the anchoring event at a glance
-	title: string
+	title: #NonBlank
 
 	// description explains when the event occurs and who determines it
-	description: string
+	description: #NonBlank
 
 	// defined-by cites the schedule or record that defines the event
 	"defined-by"?: #EntryMapping @go(DefinedBy,optional=nillable)
@@ -280,7 +280,7 @@ import "list"
 // from an external records schedule.
 #RetentionObligation: {
 	// id allows evidence citations to reference this obligation
-	id: string
+	id: #NonBlank
 
 	// kind states whether this obligation sets a floor or a ceiling
 	kind: #RetentionKind
