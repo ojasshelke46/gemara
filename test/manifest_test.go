@@ -100,7 +100,13 @@ func TestFixtureManifest(t *testing.T) {
 			var verr error
 			switch filepath.Ext(file) {
 			case ".json":
-				verr = cuejson.Validate(data, def)
+				expr, err := cuejson.Extract(file, data)
+				if err != nil {
+					verr = err
+					break
+				}
+				// Require concrete values just as cueyaml.Validate does.
+				verr = def.Unify(schemaCtx.BuildExpr(expr)).Validate(cue.Concrete(true))
 			case ".yaml", ".yml":
 				verr = cueyaml.Validate(data, def)
 			default:

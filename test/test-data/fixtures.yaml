@@ -231,6 +231,13 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueControlIds."TC-001": conflicting values "controls[1]" and "controls[0]"'
 
+  - files: [test/test-data/bad-control-catalog-missing-title.json]
+    definition: '#ControlCatalog'
+    description: 'JSON control catalog missing its title'
+    schema:
+      expect: invalid
+      cue-error: 'title: incomplete value string'
+
   - files: [test/test-data/bad-control-invalid-applicability.yaml]
     definition: '#ControlCatalog'
     description: 'control with invalid applicability'
